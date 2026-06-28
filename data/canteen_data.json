@@ -1,0 +1,268 @@
+{
+  "menu": [
+    {
+      "id": "1",
+      "name": "Ackee & Saltfish",
+      "category": "Breakfast",
+      "price": 650.0,
+      "description": "Jamaica's national dish served with roasted breadfruit",
+      "available": true,
+      "image": "\ud83c\udf73"
+    },
+    {
+      "id": "2",
+      "name": "Callaloo & Saltfish",
+      "category": "Breakfast",
+      "price": 550.0,
+      "description": "Steamed callaloo with saltfish and hard dough bread",
+      "available": true,
+      "image": "\ud83e\udd6c"
+    },
+    {
+      "id": "3",
+      "name": "Liver & Onions",
+      "category": "Breakfast",
+      "price": 500.0,
+      "description": "Seasoned liver with caramelised onions and dumplings",
+      "available": true,
+      "image": "\ud83e\udd69"
+    },
+    {
+      "id": "4",
+      "name": "Brown Stew Chicken",
+      "category": "Lunch",
+      "price": 800.0,
+      "description": "Slow-cooked chicken in rich brown gravy with rice & peas",
+      "available": true,
+      "image": "\ud83c\udf57"
+    },
+    {
+      "id": "5",
+      "name": "Curry Goat",
+      "category": "Lunch",
+      "price": 950.0,
+      "description": "Tender goat meat in aromatic curry sauce with white rice",
+      "available": true,
+      "image": "\ud83c\udf5b"
+    },
+    {
+      "id": "6",
+      "name": "Oxtail Stew",
+      "category": "Lunch",
+      "price": 1100.0,
+      "description": "Slow-braised oxtail with butter beans and rice & peas",
+      "available": false,
+      "image": "\ud83e\uded5"
+    },
+    {
+      "id": "7",
+      "name": "Jerk Chicken",
+      "category": "Lunch",
+      "price": 850.0,
+      "description": "Authentic jerk-seasoned chicken with festival and coleslaw",
+      "available": true,
+      "image": "\ud83d\udd25"
+    },
+    {
+      "id": "8",
+      "name": "Steamed Fish",
+      "category": "Lunch",
+      "price": 900.0,
+      "description": "Whole steamed fish with okra, carrots and dumplings",
+      "available": true,
+      "image": "\ud83d\udc1f"
+    },
+    {
+      "id": "9",
+      "name": "Vegetable Roti",
+      "category": "Lunch",
+      "price": 600.0,
+      "description": "Flaky roti filled with seasoned mixed vegetables and channa",
+      "available": true,
+      "image": "\ud83e\uded3"
+    },
+    {
+      "id": "10",
+      "name": "Sorrel Drink",
+      "category": "Beverages",
+      "price": 200.0,
+      "description": "Refreshing hibiscus sorrel with ginger and spices",
+      "available": true,
+      "image": "\ud83c\udf79"
+    },
+    {
+      "id": "11",
+      "name": "Coconut Water",
+      "category": "Beverages",
+      "price": 150.0,
+      "description": "Fresh natural coconut water",
+      "available": true,
+      "image": "\ud83e\udd65"
+    },
+    {
+      "id": "12",
+      "name": "Ginger Beer",
+      "category": "Beverages",
+      "price": 180.0,
+      "description": "Spicy homemade ginger beer",
+      "available": true,
+      "image": "\ud83e\udeda"
+    },
+    {
+      "id": "13",
+      "name": "Rum Cake",
+      "category": "Desserts",
+      "price": 350.0,
+      "description": "Moist Jamaican rum cake with dried fruits",
+      "available": true,
+      "image": "\ud83c\udf82"
+    },
+    {
+      "id": "14",
+      "name": "Bread Pudding",
+      "category": "Desserts",
+      "price": 280.0,
+      "description": "Classic bread pudding with vanilla sauce",
+      "available": true,
+      "image": "\ud83c\udf6e"
+    },
+    {
+      "available": true,
+      "category": "Lunch",
+      "description": "Test",
+      "image": "\ud83c\udf5c",
+      "name": "Test Dish",
+      "price": 999,
+      "id": "4caebbf4"
+    }
+  ],
+  "orders": [
+    {
+      "id": "f2d952bc-8fc2-4e53-9546-61ef99e3bab9",
+      "receipt_number": "SW202605025D9D9C",
+      "items": [
+        {
+          "id": "4",
+          "image": "\ud83c\udf57",
+          "name": "Brown Stew Chicken",
+          "price": 800,
+          "qty": 2
+        }
+      ],
+      "total": 1600,
+      "customer_name": "Test User",
+      "customer_email": "test@test.com",
+      "order_type": "pickup",
+      "delivery_address": "",
+      "delivery_phone": "",
+      "payment_method": "cash",
+      "customization": "",
+      "status": "confirmed",
+      "timestamp": "2026-05-02T23:28:41.736251",
+      "cancellable_until": "2026-05-02T23:48:41.736285",
+      "refunded": false
+    },
+    {
+      "id": "7c240acc-be60-44a6-89fb-39b20794837b",
+      "receipt_number": "SW20260502F29CFA",
+      "items": [
+        {
+          "id": "7",
+          "image": "\ud83d\udd25",
+          "name": "Jerk Chicken",
+          "price": 850,
+          "qty": 1
+        }
+      ],
+      "total": 850,
+      "customer_name": "Test",
+      "customer_email": "t@t.com",
+      "order_type": "pickup",
+      "delivery_address": "",
+      "delivery_phone": "",
+      "payment_method": "cash",
+      "customization": "",
+      "status": "confirmed",
+      "timestamp": "2026-05-02T23:32:26.721505",
+      "cancellable_until": "2026-05-02T23:52:26.721509",
+      "refunded": false
+    },
+    {
+      "id": "cad3903b-711e-4f1d-9326-936d70aba1e8",
+      "receipt_number": "SW20260502A46E86",
+      "items": [
+        {
+          "id": "4",
+          "image": "\ud83c\udf57",
+          "name": "Brown Stew Chicken",
+          "price": 800,
+          "qty": 2
+        }
+      ],
+      "total": 1600,
+      "customer_name": "Linton Cornwall",
+      "customer_email": "test@uwi.edu",
+      "order_type": "delivery",
+      "delivery_address": "Block C Room 12",
+      "delivery_phone": "876-555-1234",
+      "payment_method": "cash",
+      "customization": "",
+      "status": "refunded",
+      "timestamp": "2026-05-02T23:48:04.980546",
+      "cancellable_until": "2026-05-03T00:08:04.980566",
+      "refunded": true,
+      "refund_ref": "REFCF0E9AEF-7",
+      "refund_date": "2026-05-02T23:48:04.982687"
+    }
+  ],
+  "opening_hours": {
+    "Monday": {
+      "open": "07:00",
+      "close": "17:00",
+      "closed": false
+    },
+    "Tuesday": {
+      "open": "07:00",
+      "close": "17:00",
+      "closed": false
+    },
+    "Wednesday": {
+      "open": "07:00",
+      "close": "17:00",
+      "closed": false
+    },
+    "Thursday": {
+      "open": "07:00",
+      "close": "17:00",
+      "closed": false
+    },
+    "Friday": {
+      "open": "07:00",
+      "close": "17:00",
+      "closed": false
+    },
+    "Saturday": {
+      "open": "08:00",
+      "close": "14:00",
+      "closed": false
+    },
+    "Sunday": {
+      "open": "00:00",
+      "close": "00:00",
+      "closed": true
+    }
+  },
+  "staff": [
+    {
+      "username": "admin",
+      "password": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+      "role": "admin"
+    },
+    {
+      "username": "staff1",
+      "password": "10176e7b7b24d317acfcf8d2064cfd2f24e154f7b5a96603077d5ef813d6a6b6",
+      "role": "staff"
+    }
+  ],
+  "favorites": []
+}

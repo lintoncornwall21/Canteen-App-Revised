@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% block title %}Track Order – Social Welfare Canteen{% endblock %}
+
+{% block head %}
+<style>
+  .track-wrap { max-width: 600px; margin: 0 auto; }
+  .status-timeline { margin: 24px 0; }
+  .timeline-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 24px;
+    position: relative;
+  }
+  .timeline-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 36px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-step.done::after { background: var(--green); }
+  .ts-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .timeline-step.done .ts-icon { background: var(--green); color: white; }
+  .timeline-step.active .ts-icon { background: var(--gold); color: var(--dark); }
+  .ts-body {}
+  .ts-title { font-weight: 700; font-size: 0.9rem; color: var(--dark); }
+  .ts-desc { font-size: 0.8rem; color: var(--text-light); margin-top: 2px; }
+  .order-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .od-item {
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .od-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); font-weight: 600; }
+  .od-value { font-size: 0.9rem; font-weight: 600; color: var(--dark); margin-top: 2px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+  <div class="track-wrap">
+    <div class="page-header">
+      <h1>Track Your Order</h1>
+      <div class="divider-gold"></div>
+      <p>Enter your receipt number to see your order status.</p>
+    </div>
+
+    <div class="card" id="track-form">
+      <div class="form-group">
+        <label class="form-label">Receipt Number</label>
+        <input class="form-control" id="track-input" placeholder="e.g. SW20241023A1B2C3" style="font-family:monospace;font-size:1rem;" />
+      </div>
+      <button class="btn btn-primary btn-full" id="track-btn">📍 Track Order</button>
+    </div>
+
+    <div id="track-result" style="display:none;margin-top:24px;">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;">Order Status</h3>
+            <div style="font-family:monospace;font-size:0.82rem;color:var(--text-light);" id="tr-receipt"></div>
+          </div>
+          <span id="tr-status-badge"></span>
+        </div>
+
+        <div class="order-detail-grid">
+          <div class="od-item"><div class="od-label">Customer</div><div class="od-value" id="tr-name"></div></div>
+          <div class="od-item"><div class="od-label">Order Type</div><div class="od-value" id="tr-type"></div></div>
+          <div class="od-item"><div class="od-label">Total</div><div class="od-value" id="tr-total"></div></div>
+          <div class="od-item"><div class="od-label">Payment</div><div class="od-value" id="tr-payment"></div></div>
+        </div>
+
+        <div class="status-timeline" id="tr-timeline"></div>
+
+        <div id="tr-items" style="margin-top:12px;padding-top:16px;border-top:1px solid var(--border);"></div>
+        <div id="tr-delivery" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:0.875rem;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Pre-fill if coming from receipt page
+  const urlReceipt = new URLSearchParams(location.search).get('r');
+  if (urlReceipt) {
+    document.getElementById('track-input').value = urlReceipt;
+  }
+
+  function fmt(n) { return 'J$' + Number(n).toFixed(2); }
+
+  function getTimeline(order) {
+    const status = order.status;
+    const isDelivery = order.order_type === 'delivery';
+    const steps = [
+      { key:'confirmed', icon:'✓', title:'Order Confirmed', desc:'Your order has been received.' },
+      { key:'preparing', icon:'👨‍🍳', title:'Preparing', desc:'The kitchen is preparing your meal.' },
+      isDelivery
+        ? { key:'on_the_way', icon:'🚗', title:'On the Way', desc:'Your order is being delivered.' }
+        : { key:'ready', icon:'🍽️', title:'Ready for Pickup', desc:'Your order is ready at the canteen.' },
+      { key:'delivered', icon:'✅', title: isDelivery ? 'Delivered' : 'Collected', desc:'Order complete!' }
+    ];
+
+    // Simulate status progression based on order status string
+    const statusOrder = {confirmed:0, preparing:1, on_the_way:2, ready:2, delivered:3, cancelled:-1, refunded:-1};
+    const currentIdx = statusOrder[status] ?? 0;
+
+    return steps.map((step, idx) => {
+      const done = idx < currentIdx;
+      const active = idx === currentIdx && !['cancelled','refunded'].includes(status);
+      return `<div class="timeline-step ${done?'done':''} ${active?'active':''}">
+        <div class="ts-icon">${done ? '✓' : step.icon}</div>
+        <div class="ts-body">
+          <div class="ts-title">${step.title}</div>
+          <div class="ts-desc">${step.desc}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  document.getElementById('track-btn').addEventListener('click', async () => {
+    const receipt = document.getElementById('track-input').value.trim();
+    if (!receipt) { showToast('Please enter a receipt number', 'error'); return; }
+
+    const btn = document.getElementById('track-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner"></div> Searching…';
+
+    try {
+      const res = await fetch('/api/orders/track/' + receipt);
+      if (!res.ok) {
+        const d = await res.json();
+        showToast(d.error || 'Order not found', 'error');
+        btn.disabled = false;
+        btn.textContent = '📍 Track Order';
+        return;
+      }
+      const order = await res.json();
+
+      // Populate
+      document.getElementById('tr-receipt').textContent = order.receipt_number;
+      document.getElementById('tr-name').textContent = order.customer_name;
+      document.getElementById('tr-type').textContent = order.order_type === 'delivery' ? '🚗 Delivery' : '🏪 Pickup';
+      document.getElementById('tr-total').textContent = fmt(order.total);
+      document.getElementById('tr-payment').textContent = order.payment_method;
+
+      const statusMap = {
+        confirmed: ['badge-confirmed', 'Confirmed'],
+        preparing: ['badge-confirmed', 'Preparing'],
+        on_the_way: ['badge-confirmed', 'On the Way'],
+        ready: ['badge-confirmed', 'Ready'],
+        delivered: ['badge-delivered', 'Delivered'],
+        cancelled: ['badge-cancelled', 'Cancelled'],
+        refunded: ['badge-refunded', 'Refunded'],
+      };
+      const [badgeClass, label] = statusMap[order.status] || ['badge-confirmed', order.status];
+      document.getElementById('tr-status-badge').className = 'badge ' + badgeClass;
+      document.getElementById('tr-status-badge').textContent = label;
+
+      document.getElementById('tr-timeline').innerHTML = getTimeline(order);
+
+      document.getElementById('tr-items').innerHTML = `
+        <strong style="font-size:0.82rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-light)">Items Ordered</strong>
+        <div style="margin-top:8px;">${order.items.map(i => `<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:0.875rem;border-bottom:1px solid var(--border);"><span>${i.name} ×${i.qty}</span><span>${fmt(i.price*i.qty)}</span></div>`).join('')}</div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0 0;font-weight:700;"><span>Total</span><span style="color:var(--gold)">${fmt(order.total)}</span></div>`;
+
+      if (order.order_type === 'delivery' && order.delivery_address) {
+        document.getElementById('tr-delivery').style.display = 'block';
+        document.getElementById('tr-delivery').innerHTML = `<strong>Delivery to:</strong> ${order.delivery_address}<br><strong>Phone:</strong> ${order.delivery_phone}`;
+      }
+
+      document.getElementById('track-result').style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = '📍 Track Order';
+    } catch(e) {
+      showToast('Network error', 'error');
+      btn.disabled = false;
+      btn.textContent = '📍 Track Order';
+    }
+  });
+
+  if (urlReceipt) document.getElementById('track-btn').click();
+</script>
+{% endblock %}
