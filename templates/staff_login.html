@@ -2,38 +2,7 @@
 {% block title %}Staff Login – Social Welfare Canteen{% endblock %}
 
 {% block head %}
-<style>
-  .login-wrap {
-    max-width: 420px;
-    margin: 60px auto;
-  }
-  .login-header {
-    text-align: center;
-    margin-bottom: 32px;
-  }
-  .login-header .lock-icon {
-    font-size: 3rem;
-    display: block;
-    margin-bottom: 12px;
-  }
-  .login-header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    color: var(--dark);
-  }
-  .login-header p { color: var(--text-light); font-size: 0.875rem; margin-top: 4px; }
-  .demo-credentials {
-    background: var(--gold-pale);
-    border: 1px solid var(--gold);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    font-size: 0.82rem;
-    margin-bottom: 20px;
-    color: var(--mid);
-  }
-  .demo-credentials strong { display: block; margin-bottom: 6px; color: var(--text); }
-  .cred-line { font-family: monospace; margin: 2px 0; }
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/staff_login.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -68,44 +37,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script>
-  // Already logged in?
-  fetch('/api/staff/status').then(r=>r.json()).then(d => {
-    if (d.logged_in) window.location.href = '/staff/dashboard';
-  });
-
-  async function doLogin() {
-    const username = document.getElementById('username').value.trim();
-    const password = document.getElementById('password').value;
-    if (!username || !password) { showToast('Please enter username and password', 'error'); return; }
-
-    const btn = document.getElementById('login-btn');
-    btn.disabled = true;
-    btn.innerHTML = '<div class="spinner"></div> Signing in…';
-
-    try {
-      const res = await fetch('/api/staff/login', {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({username, password})
-      });
-      const d = await res.json();
-      if (d.success) {
-        showToast('Welcome, ' + d.username + '!', 'success');
-        setTimeout(() => window.location.href = '/staff/dashboard', 500);
-      } else {
-        document.getElementById('login-error').innerHTML = '<div class="alert alert-error">❌ Invalid username or password. Please try again.</div>';
-        btn.disabled = false;
-        btn.textContent = 'Sign In →';
-      }
-    } catch(e) {
-      showToast('Network error', 'error');
-      btn.disabled = false;
-      btn.textContent = 'Sign In →';
-    }
-  }
-
-  document.getElementById('login-btn').addEventListener('click', doLogin);
-  document.getElementById('password').addEventListener('keydown', e => { if (e.key==='Enter') doLogin(); });
-</script>
+<script src="{{ url_for('static', filename='js/staff_login.js') }}"></script>
 {% endblock %}

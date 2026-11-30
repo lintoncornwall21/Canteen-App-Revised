@@ -1,0 +1,38 @@
+.refund-wrap { max-width: 580px; margin: 0 auto; }
+.refund-success {
+  background: linear-gradient(135deg, var(--dark), #2D1E0F);
+  color: var(--cream);
+  border-radius: var(--radius);
+  padding: 40px;
+  text-align: center;
+  display: none;
+}
+.refund-success.visible { display: block; }
+.ref-icon { font-size: 3rem; margin-bottom: 16px; }
+.refund-success h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+}
+.trans-ref {
+  background: rgba(201,146,43,0.2);
+  border: 1px dashed var(--gold);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 20px 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--gold-light);
+  font-family: monospace;
+}
+.order-preview {
+  background: var(--gold-pale);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 20px 0;
+}
+.preview-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.875rem; }
+.preview-row:not(:last-child) { border-bottom: 1px solid rgba(201,146,43,0.2); }
